@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: dragonball-api
+    env: node
+    buildCommand: npm install
+    startCommand: node index.js
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES
+        value: 8h
+      - key: DB_PATH
+        value: ./dragonball.db

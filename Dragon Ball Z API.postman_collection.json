@@ -1,0 +1,221 @@
+{
+  "info": {
+    "_postman_id": "dbz-api-v2",
+    "name": "Dragon Ball Z API v2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Registrar usuário",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/auth/registrar", "host": ["{{base_url}}"], "path": ["auth", "registrar"] },
+            "body": { "mode": "raw", "raw": "{\n  \"nome\": \"Guerreiro Z\",\n  \"email\": \"guerreiro@capsulecorp.com\",\n  \"senha\": \"kamehameha123\"\n}" }
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status 201', () => pm.response.to.have.status(201));", "const json = pm.response.json();", "if (json.token) pm.collectionVariables.set('token', json.token);"], "type": "text/javascript" } }]
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/auth/login", "host": ["{{base_url}}"], "path": ["auth", "login"] },
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"guerreiro@capsulecorp.com\",\n  \"senha\": \"kamehameha123\"\n}" }
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));", "const json = pm.response.json();", "if (json.token) pm.collectionVariables.set('token', json.token);"], "type": "text/javascript" } }]
+        }
+      ]
+    },
+    {
+      "name": "Raças",
+      "item": [
+        {
+          "name": "Listar Raças",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/racas?page=1&limit=10&order_by=nome&order=asc", "host": ["{{base_url}}"], "path": ["racas"], "query": [{"key":"page","value":"1"},{"key":"limit","value":"10"},{"key":"order_by","value":"nome"},{"key":"order","value":"asc"}] }
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }]
+        },
+        {
+          "name": "Listar Raças (filtro por nome)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/racas?nome=Saiya", "host": ["{{base_url}}"], "path": ["racas"], "query": [{"key":"nome","value":"Saiya"}] }
+          }
+        },
+        {
+          "name": "Buscar Raça por ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/racas/1", "host": ["{{base_url}}"], "path": ["racas", "1"] }
+          }
+        },
+        {
+          "name": "Criar Raça",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/racas", "host": ["{{base_url}}"], "path": ["racas"] },
+            "body": { "mode": "raw", "raw": "{\n  \"nome\": \"Tuffle\",\n  \"planeta_origem\": \"Planeta Plant\",\n  \"descricao\": \"Raça avançada tecnologicamente exterminada pelos Saiyajins\"\n}" }
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status 201', () => pm.response.to.have.status(201));"], "type": "text/javascript" } }]
+        },
+        {
+          "name": "Atualizar Raça",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/racas/1", "host": ["{{base_url}}"], "path": ["racas", "1"] },
+            "body": { "mode": "raw", "raw": "{\n  \"nome\": \"Saiyajin\",\n  \"planeta_origem\": \"Planeta Vegeta (destruído)\",\n  \"descricao\": \"Guerreiros de elite com rabo de macaco\"\n}" }
+          }
+        },
+        {
+          "name": "Deletar Raça",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/racas/7", "host": ["{{base_url}}"], "path": ["racas", "7"] }
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status 204', () => pm.response.to.have.status(204));"], "type": "text/javascript" } }]
+        }
+      ]
+    },
+    {
+      "name": "Personagens",
+      "item": [
+        {
+          "name": "Listar Personagens",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/personagens?page=1&limit=10", "host": ["{{base_url}}"], "path": ["personagens"], "query": [{"key":"page","value":"1"},{"key":"limit","value":"10"}] }
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }]
+        },
+        {
+          "name": "Listar Personagens (filtro por nome)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/personagens?nome=Goku", "host": ["{{base_url}}"], "path": ["personagens"], "query": [{"key":"nome","value":"Goku"}] }
+          }
+        },
+        {
+          "name": "Listar Personagens (apenas vilões)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/personagens?eh_vilao=true&order_by=nivel_poder&order=desc", "host": ["{{base_url}}"], "path": ["personagens"], "query": [{"key":"eh_vilao","value":"true"},{"key":"order_by","value":"nivel_poder"},{"key":"order","value":"desc"}] }
+          }
+        },
+        {
+          "name": "Listar Personagens (range de poder)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/personagens?nivel_poder_min=5000000&nivel_poder_max=12000000", "host": ["{{base_url}}"], "path": ["personagens"], "query": [{"key":"nivel_poder_min","value":"5000000"},{"key":"nivel_poder_max","value":"12000000"}] }
+          }
+        },
+        {
+          "name": "Buscar Personagem por ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/personagens/1", "host": ["{{base_url}}"], "path": ["personagens", "1"] }
+          }
+        },
+        {
+          "name": "Criar Personagem",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/personagens", "host": ["{{base_url}}"], "path": ["personagens"] },
+            "body": { "mode": "raw", "raw": "{\n  \"nome\": \"Broly\",\n  \"raca_id\": 1,\n  \"nivel_poder\": 11000000,\n  \"eh_vilao\": true,\n  \"descricao\": \"O Lendário Super Saiyajin com poder imenso e incontrolável\"\n}" }
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status 201', () => pm.response.to.have.status(201));"], "type": "text/javascript" } }]
+        },
+        {
+          "name": "Atualizar Personagem",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/personagens/1", "host": ["{{base_url}}"], "path": ["personagens", "1"] },
+            "body": { "mode": "raw", "raw": "{\n  \"nome\": \"Goku\",\n  \"raca_id\": 1,\n  \"nivel_poder\": 15000000,\n  \"eh_vilao\": false,\n  \"descricao\": \"Alcançou Ultra Instinct\"\n}" }
+          }
+        },
+        {
+          "name": "Deletar Personagem",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/personagens/17", "host": ["{{base_url}}"], "path": ["personagens", "17"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transformações",
+      "item": [
+        {
+          "name": "Listar Transformações",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/transformacoes?page=1&limit=10", "host": ["{{base_url}}"], "path": ["transformacoes"], "query": [{"key":"page","value":"1"},{"key":"limit","value":"10"}] }
+          }
+        },
+        {
+          "name": "Listar Transformações por Personagem",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/transformacoes?personagem_id=1&order_by=multiplicador_poder&order=asc", "host": ["{{base_url}}"], "path": ["transformacoes"], "query": [{"key":"personagem_id","value":"1"},{"key":"order_by","value":"multiplicador_poder"},{"key":"order","value":"asc"}] }
+          }
+        },
+        {
+          "name": "Listar Transformações com multiplicador mínimo",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/transformacoes?multiplicador_min=100", "host": ["{{base_url}}"], "path": ["transformacoes"], "query": [{"key":"multiplicador_min","value":"100"}] }
+          }
+        },
+        {
+          "name": "Buscar Transformação por ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/transformacoes/1", "host": ["{{base_url}}"], "path": ["transformacoes", "1"] }
+          }
+        },
+        {
+          "name": "Criar Transformação",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/transformacoes", "host": ["{{base_url}}"], "path": ["transformacoes"] },
+            "body": { "mode": "raw", "raw": "{\n  \"personagem_id\": 1,\n  \"nome\": \"Ultra Instinct Sign\",\n  \"multiplicador_poder\": 10000,\n  \"descricao\": \"Forma de esquiva reflexiva dos Anjos, olhos prateados\"\n}" }
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status 201', () => pm.response.to.have.status(201));"], "type": "text/javascript" } }]
+        },
+        {
+          "name": "Atualizar Transformação",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/transformacoes/1", "host": ["{{base_url}}"], "path": ["transformacoes", "1"] },
+            "body": { "mode": "raw", "raw": "{\n  \"personagem_id\": 1,\n  \"nome\": \"Super Saiyajin\",\n  \"multiplicador_poder\": 50,\n  \"descricao\": \"Primeira transformação mítica dos Saiyajins, cabelos dourados\"\n}" }
+          }
+        },
+        {
+          "name": "Deletar Transformação",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/transformacoes/20", "host": ["{{base_url}}"], "path": ["transformacoes", "20"] }
+          }
+        }
+      ]
+    }
+  ]
+}
